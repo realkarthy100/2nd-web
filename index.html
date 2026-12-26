@@ -1,10 +1,288 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Website karthy</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #87ceeb;
+    overflow-x: hidden;
+}
+
+/* Main background */
+.scene {
+    min-height: 100vh;
+    position: relative;
+    background: linear-gradient(
+        #65c7ed 0%,
+        #b4edff 65%,
+        #8bd46d 65%,
+        #4caa51 100%
+    );
+    overflow: hidden;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 3px 3px #315c88;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+/* Main content */
+.content {
+    text-align: center;
+    padding-top: 75px;
+    position: relative;
+    z-index: 5;
+}
+
+.content h1 {
+    font-size: 55px;
+    color: white;
+    text-shadow: 4px 4px #345c91;
+}
+
+.content p {
+    margin: 20px;
+    font-size: 18px;
+    color: #315c68;
+}
+
+button {
+    padding: 15px 30px;
+    background: #ffca55;
+    border: 4px solid #80512c;
+    color: #53351d;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 5px 5px #80512c;
+}
+
+button:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px #80512c;
+}
+
+/* Pixel clouds */
+.cloud {
+    position: absolute;
+    width: 100px;
+    height: 30px;
+    background: white;
+    top: 22%;
+    left: 12%;
+    box-shadow:
+        20px -20px white,
+        40px -20px white,
+        60px 0 white,
+        20px 20px white;
+    image-rendering: pixelated;
+}
+
+.cloud.two {
+    left: 75%;
+    top: 35%;
+    transform: scale(0.8);
+}
+
+/* Sun */
+.sun {
+    position: absolute;
+    top: 15%;
+    right: 18%;
+    width: 75px;
+    height: 75px;
+    background: #ffdf59;
+    box-shadow: 0 0 35px #ffe68a;
+}
+
+/* Mountains */
+.mountain {
+    position: absolute;
+    bottom: 27%;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 200px solid #568c9e;
+}
+
+.m1 {
+    left: 5%;
+}
+
+.m2 {
+    right: 5%;
+    border-bottom-color: #497c94;
+}
+
+/* Pixel house */
+.house {
+    position: absolute;
+    bottom: 18%;
+    left: 45%;
+    width: 130px;
+    height: 100px;
+    background: #f5a65b;
+    border: 7px solid #79482c;
+}
+
+.roof {
+    position: absolute;
+    top: -65px;
+    left: -18px;
+    width: 150px;
+    height: 60px;
+    background: #c94e3d;
+    border: 7px solid #793d2b;
+    transform: skewY(-12deg);
+}
+
+.door {
+    position: absolute;
+    bottom: 0;
+    left: 45px;
+    width: 35px;
+    height: 55px;
+    background: #75452e;
+}
+
+.window {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    width: 25px;
+    height: 25px;
+    background: #80e7ff;
+    border: 4px solid white;
+}
+
+/* Pixel tree */
+.tree {
+    position: absolute;
+    bottom: 18%;
+    left: 22%;
+}
+
+.leaves {
+    width: 70px;
+    height: 75px;
+    background: #27834b;
+    box-shadow:
+        -20px 20px #27834b,
+        20px 20px #27834b;
+}
+
+.trunk {
+    width: 25px;
+    height: 65px;
+    background: #75452e;
+    margin: auto;
+}
+
+/* Character */
+.character {
+    position: absolute;
+    bottom: 18%;
+    right: 23%;
+    width: 35px;
+    height: 45px;
+    background: #f4b58d;
+    box-shadow:
+        0 -15px #75452e,
+        0 -25px #75452e,
+        -10px 5px #f4b58d,
+        10px 5px #f4b58d,
+        0 45px #315b9a,
+        -10px 55px #315b9a,
+        10px 55px #315b9a;
+}
+
+/* Footer */
+footer {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 13px;
+}
+</style>
 </head>
+
 <body>
-    <h1>Hello World!</h1>
-    <p>My first deployed website.</p>
+
+<div class="scene">
+
+    <nav>
+        <div class="logo">PIXEL WORLD</div>
+        <div>
+            <a href="#">Home</a>
+            <a href="#">Explore</a>
+            <a href="#">About</a>
+        </div>
+    </nav>
+
+    <div class="sun"></div>
+    <div class="cloud"></div>
+    <div class="cloud two"></div>
+
+    <div class="content">
+        <h1>Welcome to Pixel World!</h1>
+        <p>A little world full of colours and adventures.</p>
+        <button onclick="alert('Welcome to Pixel World!')">
+            START EXPLORING
+        </button>
+    </div>
+
+    <div class="mountain m1"></div>
+    <div class="mountain m2"></div>
+
+    <div class="tree">
+        <div class="leaves"></div>
+        <div class="trunk"></div>
+    </div>
+
+    <div class="house">
+        <div class="roof"></div>
+        <div class="window"></div>
+        <div class="door"></div>
+    </div>
+
+    <div class="character"></div>
+
+    <footer>
+        © 2026 Pixel World | Made with HTML & CSS
+    </footer>
+
+</div>
+
 </body>
 </html>
